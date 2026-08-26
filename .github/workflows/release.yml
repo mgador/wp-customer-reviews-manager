@@ -1,0 +1,47 @@
+name: Build plugin release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate version
+        shell: bash
+        run: |
+          plugin_version="$(sed -n 's/^ \* Version: //p' customer-reviews-manager.php | head -n 1 | tr -d '\r')"
+          tag_version="${GITHUB_REF_NAME#v}"
+          stable_tag="$(sed -n 's/^Stable tag: //p' readme.txt | head -n 1 | tr -d '\r')"
+          if [[ "$plugin_version" != "$tag_version" || "$stable_tag" != "$tag_version" ]]; then
+            echo "Version mismatch: plugin=$plugin_version, stable=$stable_tag, tag=$tag_version"
+            exit 1
+          fi
+
+      - name: Build WordPress package
+        shell: bash
+        run: |
+          mkdir -p build/customer-reviews-manager
+          cp customer-reviews-manager.php readme.txt LICENSE build/customer-reviews-manager/
+          cp -R assets includes templates build/customer-reviews-manager/
+          cd build
+          zip -qr customer-reviews-manager.zip customer-reviews-manager
+
+      - name: Publish GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" build/customer-reviews-manager.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" build/customer-reviews-manager.zip --generate-notes --title "$GITHUB_REF_NAME"
+          fi
