@@ -93,15 +93,6 @@ function kaia_reviews_sanitize_speed($seconds)
 function kaia_reviews_register_settings()
 {
     $settings = array(
-        'kaia_reviews_eyebrow'          => array('string', 'sanitize_text_field'),
-        'kaia_reviews_heading'          => array('string', 'sanitize_text_field'),
-        'kaia_reviews_heading_emphasis' => array('string', 'sanitize_text_field'),
-        'kaia_reviews_intro'            => array('string', 'sanitize_textarea_field'),
-        'kaia_reviews_more_url'         => array('string', 'esc_url_raw'),
-        'kaia_reviews_more_label'       => array('string', 'sanitize_text_field'),
-        'kaia_reviews_accent_color'     => array('string', 'kaia_reviews_sanitize_color'),
-        'kaia_reviews_background_start' => array('string', 'kaia_reviews_sanitize_background_start'),
-        'kaia_reviews_background_end'   => array('string', 'kaia_reviews_sanitize_background_end'),
         'kaia_reviews_desktop_rows'     => array('integer', 'kaia_reviews_sanitize_row_count'),
         'kaia_reviews_mobile_rows'      => array('integer', 'kaia_reviews_sanitize_row_count'),
         'kaia_reviews_first_row_speed'  => array('integer', 'kaia_reviews_sanitize_speed'),
@@ -140,32 +131,11 @@ function kaia_reviews_render_settings_page()
     }
     ?>
     <div class="wrap">
-        <h1><?php esc_html_e('Customer Review Display Settings', 'customer-reviews-manager'); ?></h1>
-        <p><?php esc_html_e('The [customer_reviews] shortcode outputs only the marquee and inherits its surrounding theme typography and background. Row and duration settings apply to that shortcode; text, color, and CTA settings remain available for the legacy full-section integration.', 'customer-reviews-manager'); ?></p>
+        <h1><?php esc_html_e('Customer Review Marquee Settings', 'customer-reviews-manager'); ?></h1>
+        <p><?php esc_html_e('The plugin controls only the review cards and marquee behavior. The surrounding theme or page builder controls headings, fonts, backgrounds, colors, spacing, and buttons.', 'customer-reviews-manager'); ?></p>
         <form action="options.php" method="post">
             <?php settings_fields('kaia_reviews_settings'); ?>
             <table class="form-table" role="presentation">
-                <?php kaia_reviews_text_setting_row('kaia_reviews_eyebrow', __('Eyebrow Text', 'customer-reviews-manager')); ?>
-                <?php kaia_reviews_text_setting_row('kaia_reviews_heading', __('Heading', 'customer-reviews-manager')); ?>
-                <?php kaia_reviews_text_setting_row('kaia_reviews_heading_emphasis', __('Emphasized Heading', 'customer-reviews-manager')); ?>
-                <tr>
-                    <th scope="row"><label for="kaia-reviews-intro"><?php esc_html_e('Introduction', 'customer-reviews-manager'); ?></label></th>
-                    <td><textarea id="kaia-reviews-intro" class="large-text" rows="3" name="kaia_reviews_intro"><?php echo esc_textarea(kaia_reviews_get_display_setting('kaia_reviews_intro')); ?></textarea></td>
-                </tr>
-                <tr>
-                    <th scope="row"><label for="kaia-reviews-more-url"><?php esc_html_e('View More Reviews URL', 'customer-reviews-manager'); ?></label></th>
-                    <td>
-                        <input id="kaia-reviews-more-url" class="regular-text" type="url" name="kaia_reviews_more_url" value="<?php echo esc_attr(kaia_reviews_get_display_setting('kaia_reviews_more_url')); ?>" placeholder="<?php echo esc_attr(home_url('/reviews/')); ?>">
-                        <p class="description"><?php esc_html_e('The button is shown only when this URL is set.', 'customer-reviews-manager'); ?></p>
-                    </td>
-                </tr>
-                <?php kaia_reviews_text_setting_row('kaia_reviews_more_label', __('Button Label', 'customer-reviews-manager')); ?>
-                <tr>
-                    <th scope="row"><label for="kaia-reviews-accent-color"><?php esc_html_e('Accent Color', 'customer-reviews-manager'); ?></label></th>
-                    <td><input id="kaia-reviews-accent-color" type="color" name="kaia_reviews_accent_color" value="<?php echo esc_attr(kaia_reviews_get_display_setting('kaia_reviews_accent_color')); ?>"></td>
-                </tr>
-                <?php kaia_reviews_color_setting_row('kaia_reviews_background_start', __('Background Start Color', 'customer-reviews-manager')); ?>
-                <?php kaia_reviews_color_setting_row('kaia_reviews_background_end', __('Background End Color', 'customer-reviews-manager'), __('Use the same value as the start color for a solid background.', 'customer-reviews-manager')); ?>
                 <?php kaia_reviews_number_setting_row('kaia_reviews_desktop_rows', __('Desktop Rows', 'customer-reviews-manager'), 1, 3, __('Two rows are recommended.', 'customer-reviews-manager')); ?>
                 <?php kaia_reviews_number_setting_row('kaia_reviews_mobile_rows', __('Mobile Rows', 'customer-reviews-manager'), 1, 3, __('Two rows are recommended.', 'customer-reviews-manager')); ?>
                 <?php kaia_reviews_number_setting_row('kaia_reviews_first_row_speed', __('First Row Duration', 'customer-reviews-manager'), 20, 300, __('Seconds per complete loop. A larger number scrolls more slowly.', 'customer-reviews-manager')); ?>
@@ -174,31 +144,6 @@ function kaia_reviews_render_settings_page()
             <?php submit_button(); ?>
         </form>
     </div>
-    <?php
-}
-
-function kaia_reviews_text_setting_row($name, $label)
-{
-    $id = str_replace('_', '-', $name);
-    ?>
-    <tr>
-        <th scope="row"><label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></label></th>
-        <td><input id="<?php echo esc_attr($id); ?>" class="regular-text" type="text" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr(kaia_reviews_get_display_setting($name)); ?>"></td>
-    </tr>
-    <?php
-}
-
-function kaia_reviews_color_setting_row($name, $label, $description = '')
-{
-    $id = str_replace('_', '-', $name);
-    ?>
-    <tr>
-        <th scope="row"><label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></label></th>
-        <td>
-            <input id="<?php echo esc_attr($id); ?>" type="color" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr(kaia_reviews_get_display_setting($name)); ?>">
-            <?php if ($description) : ?><p class="description"><?php echo esc_html($description); ?></p><?php endif; ?>
-        </td>
-    </tr>
     <?php
 }
 

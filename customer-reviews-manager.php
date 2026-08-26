@@ -3,7 +3,7 @@
  * Plugin Name: Customer Reviews Manager
  * Plugin URI: https://github.com/mgador/wp-customer-reviews-manager
  * Description: Manage customer testimonials and display featured reviews in an accessible marquee.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Author: Marco Gador
@@ -15,7 +15,7 @@
 
 defined('ABSPATH') || exit;
 
-define('CRM_VERSION', '1.2.0');
+define('CRM_VERSION', '1.2.1');
 define('CRM_FILE', __FILE__);
 define('CRM_PATH', plugin_dir_path(__FILE__));
 define('CRM_URL', plugin_dir_url(__FILE__));

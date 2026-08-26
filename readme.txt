@@ -4,7 +4,7 @@ Tags: reviews, testimonials, customer reviews, marquee, webp
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,11 +52,16 @@ That settings screen belongs to the older plugin version. Follow the migration g
 
 == Changelog ==
 
+= 1.2.1 =
+
+* Simplified Display Settings to marquee rows and animation durations only.
+* Clarified that the active theme or page builder owns headings, colors, backgrounds, spacing, and buttons.
+
 = 1.2.0 =
 
 * Moved the plugin to an independent, reusable repository.
 * Added a theme-neutral cards-only shortcode that inherits the active theme font.
-* Retained configurable legacy display content, accent color, and background gradient.
+* Retained compatibility with migrated legacy display data.
 * Added public GitHub Release updates.
 * Preserved legacy Kaia review data, shortcode, and theme hook compatibility.
 * Replaced the site-specific community dependency with a portable text field.

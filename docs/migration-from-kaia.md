@@ -24,7 +24,7 @@ Existing reviews are stored as the `kaia_review` post type with `_kaia_review_*`
 6. Open **Customer Reviews → All Reviews** and confirm that the existing records are present.
 7. Open several reviews and verify their photos, screenshots, source links, ratings, and featured status.
 8. Check the front-end review section on desktop and mobile.
-9. Confirm the values under **Customer Reviews → Display Settings**.
+9. Confirm the row and duration values under **Customer Reviews → Display Settings**.
 10. Delete the old `kaia-customer-reviews` plugin only after every check passes.
 
 Never activate both versions simultaneously. They intentionally share compatibility function names, database identifiers, and hooks; activating both can cause a fatal function-redeclaration error.

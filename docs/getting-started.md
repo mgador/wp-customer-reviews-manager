@@ -16,7 +16,7 @@ The installed path should be:
 wp-content/plugins/customer-reviews-manager/customer-reviews-manager.php
 ```
 
-If WordPress installs a directory such as `wp-customer-reviews-manager-1.2.0`, the GitHub source archive was used by mistake. Remove that copy and install the release asset.
+If WordPress installs a directory such as `wp-customer-reviews-manager-<version>`, the GitHub source archive was used by mistake. Remove that copy and install the release asset.
 
 ## Create the first review
 
@@ -58,7 +58,7 @@ The legacy shortcode remains supported for the original complete Kaia section:
 
 ## Customize the section
 
-Go to **Customer Reviews → Display Settings** to change the marquee row count and animation durations. Legacy section appearance settings remain available only for migrated Kaia integrations.
+Go to **Customer Reviews → Display Settings** to change the marquee row count and animation durations. Headings, backgrounds, typography, spacing, colors, and buttons belong to the surrounding theme or page builder.
 
 See [Display configuration](display-configuration.md) for recommended values.
 

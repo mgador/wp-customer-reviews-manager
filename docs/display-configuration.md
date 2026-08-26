@@ -1,39 +1,6 @@
 # Display configuration
 
-Open **Customer Reviews → Display Settings** to control marquee behavior. The generic `[customer_reviews]` shortcode deliberately leaves its surrounding presentation to the theme.
-
-## Generic marquee settings
-
-**Desktop Rows**, **Mobile Rows**, **First Row Duration**, and **Second Row Duration** apply to `[customer_reviews]` as well as the legacy renderer.
-
-## Legacy full-section settings
-
-The following text and color settings apply to `[kaia_customer_reviews]`, `kaia_home_after_story`, and the legacy `customer_reviews_section` action. They do not add a wrapper around `[customer_reviews]`.
-
-### Text settings
-
-| Setting | Front-end location |
-| --- | --- |
-| Eyebrow Text | Small uppercase line above the main heading. It can be left empty. |
-| Heading | First line of the main heading. |
-| Emphasized Heading | Accent-colored second line of the heading. It can be left empty. |
-| Introduction | Supporting paragraph under the heading. It can be left empty. |
-| Button Label | Text used by the optional call-to-action button. |
-| View More Reviews URL | Destination of the optional button. The button is hidden when the URL is empty. |
-
-### Color settings
-
-**Accent Color** controls the highlighted heading, CTA border and hover state, screenshot labels, initial avatar, and other pink accents. Choose a color with sufficient contrast against white backgrounds.
-
-The Kaia default is `#e93a8b`.
-
-**Background Start Color** controls the color at the top of the complete review section. **Background End Color** controls the color at the bottom.
-
-- Use different colors for a subtle vertical gradient.
-- Use the same value in both fields for a solid background.
-- The existing Kaia gradient uses `#fff9fc` at the top and `#ffffff` at the bottom.
-
-These settings affect the section background behind both the heading and review cards. Individual review cards remain white for readability.
+Open **Customer Reviews → Display Settings** to control marquee behavior. The plugin deliberately leaves headings, typography, backgrounds, colors, spacing, and CTA buttons to the active theme or page builder.
 
 ## Row settings
 
@@ -62,26 +29,11 @@ The default durations are 150 seconds for the first row and 160 seconds for the 
 
 The marquee pauses while a visitor hovers over a row, focuses an interactive element, or opens a screenshot. When the operating system’s reduced-motion preference is enabled, automatic movement is disabled and the rows become horizontally scrollable.
 
-## Recommended Kaia configuration
+## Theme-owned presentation
 
-| Setting | Value |
-| --- | --- |
-| Eyebrow Text | `MULA SA AMING MGA HOMEOWNER` |
-| Heading | `Patunay sa magandang buhay,` |
-| Emphasized Heading | `hatid ng mga Kaia Homeowners.` |
-| Accent Color | `#e93a8b` |
-| Background Start Color | `#fff9fc` |
-| Background End Color | `#ffffff` |
-| Desktop Rows | `2` |
-| Mobile Rows | `2` |
-| First Row Duration | `150` |
-| Second Row Duration | `160` |
+Create the outer section with the theme, block editor, or page builder, then place `[customer_reviews]` inside it. The component inherits the surrounding font family.
 
-After saving, clear any page cache or CDN cache if the front end still shows earlier values.
-
-## Theme styling for the generic shortcode
-
-The component inherits the theme’s font family. A theme can optionally set card accent and text variables on the shortcode’s parent wrapper:
+A theme can optionally define card colors through CSS custom properties:
 
 ```css
 .cbdi-testimonials {
@@ -95,4 +47,17 @@ The component inherits the theme’s font family. A theme can optionally set car
 }
 ```
 
-The theme remains responsible for the wrapper class, background, headings, and outer spacing.
+A typical page-builder structure is:
+
+```text
+Section or Group controlled by the website
+├── Eyebrow text
+├── Heading
+├── Introduction
+├── [customer_reviews]
+└── Optional CTA button
+```
+
+## Legacy Kaia compatibility
+
+The legacy `[kaia_customer_reviews]` shortcode and `customer_reviews_section` action can still read presentation options retained during migration. Those presentation options are intentionally not exposed on fresh installations. New websites should use `[customer_reviews]` and style its wrapper through the theme.

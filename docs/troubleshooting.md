@@ -2,7 +2,7 @@
 
 ## Display Settings shows only the URL field
 
-The website is running the older plugin version. Check **Plugins → Installed Plugins** and confirm that the active plugin is installed from `customer-reviews-manager/customer-reviews-manager.php` at version 1.2.0 or newer.
+The website is running the older plugin version. Check **Plugins → Installed Plugins** and confirm that the active plugin is installed from `customer-reviews-manager/customer-reviews-manager.php` at version 1.2.1 or newer.
 
 Do not activate the old and new copies together. Follow the [migration guide](migration-from-kaia.md).
 
@@ -24,9 +24,9 @@ This is intentional. `[customer_reviews]` outputs only the reusable cards marque
 
 Use `[kaia_customer_reviews]` only when the complete legacy Kaia section is required.
 
-## A legacy heading or color did not change
+## A heading or background did not change
 
-Select **Save Changes** under **Customer Reviews → Display Settings**, then clear the website’s page cache, optimization-plugin cache, CDN cache, and browser cache. These presentation settings affect only the legacy full-section renderer.
+The plugin does not control the generic shortcode’s heading or background. Edit the section that surrounds `[customer_reviews]` in the active theme or page builder, then clear the website’s page cache, optimization-plugin cache, CDN cache, and browser cache.
 
 ## The marquee is too fast or too slow
 

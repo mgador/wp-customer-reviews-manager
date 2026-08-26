@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Simplified Display Settings to marquee rows and animation durations only.
+- Clarified that the active theme or page builder owns headings, colors, backgrounds, spacing, and buttons.
+
 ## 1.2.0
 
 - Transitioned to the independent `wp-customer-reviews-manager` repository.
