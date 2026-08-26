@@ -85,6 +85,8 @@ Display settings use the following WordPress options:
 - `kaia_reviews_more_url`
 - `kaia_reviews_more_label`
 - `kaia_reviews_accent_color`
+- `kaia_reviews_background_start`
+- `kaia_reviews_background_end`
 - `kaia_reviews_desktop_rows`
 - `kaia_reviews_mobile_rows`
 - `kaia_reviews_first_row_speed`

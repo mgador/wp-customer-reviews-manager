@@ -55,7 +55,7 @@ That settings screen belongs to the older plugin version. Follow the migration g
 = 1.2.0 =
 
 * Moved the plugin to an independent, reusable repository.
-* Added generic shortcode and configurable display content.
+* Added generic shortcode and configurable display content, accent color, and background gradient.
 * Added public GitHub Release updates.
 * Preserved legacy Kaia review data, shortcode, and theme hook compatibility.
 * Replaced the site-specific community dependency with a portable text field.

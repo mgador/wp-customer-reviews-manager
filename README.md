@@ -22,7 +22,7 @@ Do not install the GitHub-generated source archive. Use the release asset named 
 - Customer photos and full-size original-review screenshots
 - JPEG, PNG, GIF, and WebP media-library uploads
 - Optional public Facebook or original-review link
-- Customizable section copy, accent color, rows, CTA, and scroll duration
+- Customizable section copy, accent and background colors, rows, CTA, and scroll duration
 - Responsive presentation and reduced-motion support
 - Public GitHub Release updates in the WordPress Plugins screen
 - Backward compatibility with the original Kaia plugin data and shortcode

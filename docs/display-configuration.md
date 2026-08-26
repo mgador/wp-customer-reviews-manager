@@ -13,11 +13,19 @@ Open **Customer Reviews → Display Settings** to control the review section wit
 | Button Label | Text used by the optional call-to-action button. |
 | View More Reviews URL | Destination of the optional button. The button is hidden when the URL is empty. |
 
-## Color setting
+## Color settings
 
 **Accent Color** controls the highlighted heading, CTA border and hover state, screenshot labels, initial avatar, and other pink accents. Choose a color with sufficient contrast against white backgrounds.
 
 The Kaia default is `#e93a8b`.
+
+**Background Start Color** controls the color at the top of the complete review section. **Background End Color** controls the color at the bottom.
+
+- Use different colors for a subtle vertical gradient.
+- Use the same value in both fields for a solid background.
+- The existing Kaia gradient uses `#fff9fc` at the top and `#ffffff` at the bottom.
+
+These settings affect the section background behind both the heading and review cards. Individual review cards remain white for readability.
 
 ## Row settings
 
@@ -54,6 +62,8 @@ The marquee pauses while a visitor hovers over a row, focuses an interactive ele
 | Heading | `Patunay sa magandang buhay,` |
 | Emphasized Heading | `hatid ng mga Kaia Homeowners.` |
 | Accent Color | `#e93a8b` |
+| Background Start Color | `#fff9fc` |
+| Background End Color | `#ffffff` |
 | Desktop Rows | `2` |
 | Mobile Rows | `2` |
 | First Row Duration | `150` |

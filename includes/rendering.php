@@ -12,6 +12,8 @@ function kaia_reviews_display_defaults()
         'kaia_reviews_more_url'         => '',
         'kaia_reviews_more_label'       => __('View More Reviews', 'customer-reviews-manager'),
         'kaia_reviews_accent_color'     => '#e93a8b',
+        'kaia_reviews_background_start' => '#fff9fc',
+        'kaia_reviews_background_end'   => '#ffffff',
         'kaia_reviews_desktop_rows'     => 2,
         'kaia_reviews_mobile_rows'      => 2,
         'kaia_reviews_first_row_speed'  => 150,
@@ -68,6 +70,16 @@ function kaia_reviews_sanitize_color($color)
     return sanitize_hex_color($color) ?: '#e93a8b';
 }
 
+function kaia_reviews_sanitize_background_start($color)
+{
+    return sanitize_hex_color($color) ?: '#fff9fc';
+}
+
+function kaia_reviews_sanitize_background_end($color)
+{
+    return sanitize_hex_color($color) ?: '#ffffff';
+}
+
 function kaia_reviews_sanitize_row_count($count)
 {
     return min(3, max(1, absint($count)));
@@ -88,6 +100,8 @@ function kaia_reviews_register_settings()
         'kaia_reviews_more_url'         => array('string', 'esc_url_raw'),
         'kaia_reviews_more_label'       => array('string', 'sanitize_text_field'),
         'kaia_reviews_accent_color'     => array('string', 'kaia_reviews_sanitize_color'),
+        'kaia_reviews_background_start' => array('string', 'kaia_reviews_sanitize_background_start'),
+        'kaia_reviews_background_end'   => array('string', 'kaia_reviews_sanitize_background_end'),
         'kaia_reviews_desktop_rows'     => array('integer', 'kaia_reviews_sanitize_row_count'),
         'kaia_reviews_mobile_rows'      => array('integer', 'kaia_reviews_sanitize_row_count'),
         'kaia_reviews_first_row_speed'  => array('integer', 'kaia_reviews_sanitize_speed'),
@@ -149,6 +163,8 @@ function kaia_reviews_render_settings_page()
                     <th scope="row"><label for="kaia-reviews-accent-color"><?php esc_html_e('Accent Color', 'customer-reviews-manager'); ?></label></th>
                     <td><input id="kaia-reviews-accent-color" type="color" name="kaia_reviews_accent_color" value="<?php echo esc_attr(kaia_reviews_get_display_setting('kaia_reviews_accent_color')); ?>"></td>
                 </tr>
+                <?php kaia_reviews_color_setting_row('kaia_reviews_background_start', __('Background Start Color', 'customer-reviews-manager')); ?>
+                <?php kaia_reviews_color_setting_row('kaia_reviews_background_end', __('Background End Color', 'customer-reviews-manager'), __('Use the same value as the start color for a solid background.', 'customer-reviews-manager')); ?>
                 <?php kaia_reviews_number_setting_row('kaia_reviews_desktop_rows', __('Desktop Rows', 'customer-reviews-manager'), 1, 3, __('Two rows are recommended.', 'customer-reviews-manager')); ?>
                 <?php kaia_reviews_number_setting_row('kaia_reviews_mobile_rows', __('Mobile Rows', 'customer-reviews-manager'), 1, 3, __('Two rows are recommended.', 'customer-reviews-manager')); ?>
                 <?php kaia_reviews_number_setting_row('kaia_reviews_first_row_speed', __('First Row Duration', 'customer-reviews-manager'), 20, 300, __('Seconds per complete loop. A larger number scrolls more slowly.', 'customer-reviews-manager')); ?>
@@ -167,6 +183,20 @@ function kaia_reviews_text_setting_row($name, $label)
     <tr>
         <th scope="row"><label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></label></th>
         <td><input id="<?php echo esc_attr($id); ?>" class="regular-text" type="text" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr(kaia_reviews_get_display_setting($name)); ?>"></td>
+    </tr>
+    <?php
+}
+
+function kaia_reviews_color_setting_row($name, $label, $description = '')
+{
+    $id = str_replace('_', '-', $name);
+    ?>
+    <tr>
+        <th scope="row"><label for="<?php echo esc_attr($id); ?>"><?php echo esc_html($label); ?></label></th>
+        <td>
+            <input id="<?php echo esc_attr($id); ?>" type="color" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr(kaia_reviews_get_display_setting($name)); ?>">
+            <?php if ($description) : ?><p class="description"><?php echo esc_html($description); ?></p><?php endif; ?>
+        </td>
     </tr>
     <?php
 }

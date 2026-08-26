@@ -10,11 +10,15 @@ $intro        = kaia_reviews_get_display_setting('kaia_reviews_intro');
 $desktop_rows = kaia_reviews_sanitize_row_count(kaia_reviews_get_display_setting('kaia_reviews_desktop_rows'));
 $mobile_rows  = kaia_reviews_sanitize_row_count(kaia_reviews_get_display_setting('kaia_reviews_mobile_rows'));
 $accent       = kaia_reviews_sanitize_color(kaia_reviews_get_display_setting('kaia_reviews_accent_color'));
+$background_start = kaia_reviews_sanitize_background_start(kaia_reviews_get_display_setting('kaia_reviews_background_start'));
+$background_end = kaia_reviews_sanitize_background_end(kaia_reviews_get_display_setting('kaia_reviews_background_end'));
 $first_speed  = kaia_reviews_sanitize_speed(kaia_reviews_get_display_setting('kaia_reviews_first_row_speed'));
 $second_speed = kaia_reviews_sanitize_speed(kaia_reviews_get_display_setting('kaia_reviews_second_row_speed'));
 $section_style = sprintf(
-    '--kaia-reviews-pink:%1$s;--kaia-reviews-row-one-speed:%2$ds;--kaia-reviews-row-two-speed:%3$ds;',
+    '--kaia-reviews-pink:%1$s;--kaia-reviews-background-start:%2$s;--kaia-reviews-background-end:%3$s;--kaia-reviews-row-one-speed:%4$ds;--kaia-reviews-row-two-speed:%5$ds;',
     $accent,
+    $background_start,
+    $background_end,
     $first_speed,
     $second_speed
 );
