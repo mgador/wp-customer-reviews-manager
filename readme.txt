@@ -16,6 +16,8 @@ Customer Reviews Manager provides a review administration screen, customer photo
 
 Use `[customer_reviews]` to display featured reviews. The legacy `[kaia_customer_reviews]` shortcode remains available for migrated websites.
 
+Full documentation is available at https://github.com/mgador/wp-customer-reviews-manager#documentation.
+
 == Installation ==
 
 1. Upload `customer-reviews-manager.zip` through Plugins > Add New > Upload Plugin.
@@ -23,6 +25,8 @@ Use `[customer_reviews]` to display featured reviews. The legacy `[kaia_customer
 3. Add and feature reviews under Customer Reviews.
 4. Add `[customer_reviews]` to the page where the section should appear.
 5. Customize the presentation under Customer Reviews > Display Settings.
+
+For a migration, deactivate the old `kaia-customer-reviews` plugin before activating this package. Never activate both versions at the same time.
 
 == Frequently Asked Questions ==
 
@@ -37,6 +41,14 @@ Yes. The plugin enables WebP in the WordPress media uploader. Server-side thumbn
 = How are updates delivered? =
 
 The plugin checks the latest public release in `mgador/wp-customer-reviews-manager`. Only tagged GitHub Releases containing `customer-reviews-manager.zip` are offered as WordPress updates.
+
+= What controls the marquee speed? =
+
+Open Customer Reviews > Display Settings and change the row durations. Larger duration values scroll more slowly. The recommended defaults are 150 and 160 seconds.
+
+= Why do I only see the View More Reviews URL setting? =
+
+That settings screen belongs to the older plugin version. Follow the migration guide and confirm that the active plugin is installed from the `customer-reviews-manager` directory.
 
 == Changelog ==
 

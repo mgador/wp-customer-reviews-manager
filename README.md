@@ -1,60 +1,65 @@
 # Customer Reviews Manager
 
-A reusable WordPress plugin for managing customer testimonials and displaying featured reviews in an accessible, continuously scrolling section.
+Customer Reviews Manager is a reusable WordPress plugin for collecting customer testimonials in the dashboard and displaying selected reviews in an accessible, responsive marquee.
 
-## Features
+It supports designed review cards, original-review screenshots, customer photos, WebP uploads, optional links to Facebook or another source, and site-specific presentation settings.
 
-- Customer review custom post type
-- Designed cards, original screenshots, or both
-- Customer photos and WebP uploads
-- Optional links to Facebook or another original review source
-- Configurable headings, colors, row count, and marquee speed
-- Responsive two-row marquee with reduced-motion support
-- Full-size screenshot modal
-- Public GitHub Release updates in WordPress
-- Backward compatibility with the original Kaia installation
+## Quick start
 
-## Installation
+1. Download `customer-reviews-manager.zip` from the latest GitHub Release.
+2. In WordPress, open **Plugins → Add New Plugin → Upload Plugin**.
+3. Install and activate the ZIP.
+4. Open **Customer Reviews → Add New Review** and publish at least one featured review.
+5. Add `[customer_reviews]` to the page where the reviews should appear.
+6. Open **Customer Reviews → Display Settings** to customize the section.
 
-Download `customer-reviews-manager.zip` from the latest GitHub Release, then upload it under **Plugins → Add New → Upload Plugin**. The installed directory must be `customer-reviews-manager`.
+Do not install the GitHub-generated source archive. Use the release asset named exactly `customer-reviews-manager.zip`; it contains the stable plugin directory WordPress expects.
 
-Add the reviews section to any page with:
+## Main features
 
-```text
-[customer_reviews]
+- Dedicated Customer Reviews administration screen
+- Designed cards, screenshots, or both display modes
+- Customer photos and full-size original-review screenshots
+- JPEG, PNG, GIF, and WebP media-library uploads
+- Optional public Facebook or original-review link
+- Customizable section copy, accent color, rows, CTA, and scroll duration
+- Responsive presentation and reduced-motion support
+- Public GitHub Release updates in the WordPress Plugins screen
+- Backward compatibility with the original Kaia plugin data and shortcode
+
+## Documentation
+
+- [Getting started](docs/getting-started.md)
+- [Managing reviews](docs/managing-reviews.md)
+- [Display configuration](docs/display-configuration.md)
+- [Migrating from Kaia Customer Reviews](docs/migration-from-kaia.md)
+- [Releases and updates](docs/releases-and-updates.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Developer reference](docs/developer-reference.md)
+
+## Requirements
+
+- WordPress 6.4 or newer
+- PHP 7.4 or newer
+- A theme or page builder that supports WordPress shortcodes
+- GD or Imagick with WebP support is recommended for generating resized WebP thumbnails
+
+## Compatibility promise
+
+The internal post type remains `kaia_review`, and existing metadata continues using `_kaia_review_*` keys. Those names are intentionally retained so replacing the original Kaia plugin does not make existing reviews or media associations disappear.
+
+The primary shortcode is `[customer_reviews]`. The legacy `[kaia_customer_reviews]` shortcode and `kaia_home_after_story` theme hook remain supported for migrated websites.
+
+## Local development
+
+Clone the repository, then create an installable package with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/build.ps1
 ```
 
-The legacy `[kaia_customer_reviews]` shortcode remains supported.
-
-## Display configuration
-
-Open **Customer Reviews → Display Settings** to configure the section copy, accent color, CTA, row count, and animation duration. Larger duration values scroll more slowly.
-
-## Migrating from Kaia Customer Reviews
-
-The plugin intentionally retains the legacy `kaia_review` post type and `_kaia_review_*` metadata keys. This preserves all existing reviews, images, screenshots, links, and settings.
-
-1. Back up the WordPress database and `wp-content/uploads`.
-2. Deactivate the old `kaia-customer-reviews` plugin.
-3. Install and activate the release ZIP for this repository.
-4. Confirm the reviews under **Customer Reviews** and check the front end.
-5. Remove the old plugin directory only after verification.
-
-Do not activate both versions at the same time because they share compatibility function names and hooks.
-
-On a site with existing reviews, activation preserves the Kaia Tagalog section copy. New installations receive generic default copy.
-
-## Releasing
-
-1. Update the `Version` header and `CRM_VERSION` in `customer-reviews-manager.php`.
-2. Update `Stable tag` in `readme.txt` and add the release to `CHANGELOG.md`.
-3. Commit and push the changes.
-4. Create and push a matching tag, for example `v1.2.0`.
-
-The release workflow validates the version, builds `customer-reviews-manager.zip` with a stable root directory, and publishes it as a GitHub Release asset. Connected WordPress sites check the latest published release; ordinary commits are not deployed automatically.
-
-Run `powershell -ExecutionPolicy Bypass -File scripts/build.ps1` to create the same package locally under `build/`.
+The package is written to `build/customer-reviews-manager.zip`.
 
 ## License
 
-GPL-2.0-or-later.
+Customer Reviews Manager is licensed under GPL-2.0-or-later.
