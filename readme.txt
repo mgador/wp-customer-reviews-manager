@@ -12,9 +12,9 @@ Manage customer testimonials and display featured reviews in an accessible, resp
 
 == Description ==
 
-Customer Reviews Manager provides a review administration screen, customer photos, original-review screenshots, optional source links, configurable section content, and a responsive marquee.
+Customer Reviews Manager provides a review administration screen, customer photos, original-review screenshots, optional source links, and a responsive marquee that inherits the active theme typography.
 
-Use `[customer_reviews]` to display featured reviews. The legacy `[kaia_customer_reviews]` shortcode remains available for migrated websites.
+Use `[customer_reviews]` to display only the featured-review cards marquee inside a section built by the theme or page builder. The legacy `[kaia_customer_reviews]` shortcode remains available for migrated websites that need the complete Kaia section.
 
 Full documentation is available at https://github.com/mgador/wp-customer-reviews-manager#documentation.
 
@@ -24,7 +24,7 @@ Full documentation is available at https://github.com/mgador/wp-customer-reviews
 2. Activate Customer Reviews Manager.
 3. Add and feature reviews under Customer Reviews.
 4. Add `[customer_reviews]` to the page where the section should appear.
-5. Customize the presentation under Customer Reviews > Display Settings.
+5. Configure marquee rows and speeds under Customer Reviews > Display Settings.
 
 For a migration, deactivate the old `kaia-customer-reviews` plugin before activating this package. Never activate both versions at the same time.
 
@@ -55,7 +55,8 @@ That settings screen belongs to the older plugin version. Follow the migration g
 = 1.2.0 =
 
 * Moved the plugin to an independent, reusable repository.
-* Added generic shortcode and configurable display content, accent color, and background gradient.
+* Added a theme-neutral cards-only shortcode that inherits the active theme font.
+* Retained configurable legacy display content, accent color, and background gradient.
 * Added public GitHub Release updates.
 * Preserved legacy Kaia review data, shortcode, and theme hook compatibility.
 * Replaced the site-specific community dependency with a portable text field.

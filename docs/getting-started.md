@@ -29,17 +29,28 @@ If WordPress installs a directory such as `wp-customer-reviews-manager-1.2.0`, t
 
 See [Managing reviews](managing-reviews.md) for every field and display mode.
 
-## Display reviews
+## Build the section in the theme or page builder
 
-Add the following shortcode to a page, post, or shortcode-capable page-builder element:
+Create the section background, heading, introduction, and optional CTA with the active theme, block editor, or page builder. Place the following shortcode where the cards should appear:
 
 ```text
 [customer_reviews]
 ```
 
-The section returns no markup when there are no published, featured reviews.
+The shortcode outputs only the cards marquee and screenshot modal. It inherits the surrounding font family and does not add an outer background, heading, introduction, or CTA. It returns no markup when there are no published, featured reviews.
 
-The legacy shortcode remains supported:
+A typical block-editor structure is:
+
+```text
+Group block with theme background and spacing
+├── Paragraph: eyebrow text
+├── Heading
+├── Paragraph: introduction
+├── Shortcode block: [customer_reviews]
+└── Optional button
+```
+
+The legacy shortcode remains supported for the original complete Kaia section:
 
 ```text
 [kaia_customer_reviews]
@@ -47,7 +58,7 @@ The legacy shortcode remains supported:
 
 ## Customize the section
 
-Go to **Customer Reviews → Display Settings**. You can change the heading, introduction, accent color, row count, button, and animation durations without editing code.
+Go to **Customer Reviews → Display Settings** to change the marquee row count and animation durations. Legacy section appearance settings remain available only for migrated Kaia integrations.
 
 See [Display configuration](display-configuration.md) for recommended values.
 

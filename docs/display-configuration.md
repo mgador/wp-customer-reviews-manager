@@ -1,8 +1,16 @@
 # Display configuration
 
-Open **Customer Reviews → Display Settings** to control the review section without editing its PHP or CSS.
+Open **Customer Reviews → Display Settings** to control marquee behavior. The generic `[customer_reviews]` shortcode deliberately leaves its surrounding presentation to the theme.
 
-## Text settings
+## Generic marquee settings
+
+**Desktop Rows**, **Mobile Rows**, **First Row Duration**, and **Second Row Duration** apply to `[customer_reviews]` as well as the legacy renderer.
+
+## Legacy full-section settings
+
+The following text and color settings apply to `[kaia_customer_reviews]`, `kaia_home_after_story`, and the legacy `customer_reviews_section` action. They do not add a wrapper around `[customer_reviews]`.
+
+### Text settings
 
 | Setting | Front-end location |
 | --- | --- |
@@ -13,7 +21,7 @@ Open **Customer Reviews → Display Settings** to control the review section wit
 | Button Label | Text used by the optional call-to-action button. |
 | View More Reviews URL | Destination of the optional button. The button is hidden when the URL is empty. |
 
-## Color settings
+### Color settings
 
 **Accent Color** controls the highlighted heading, CTA border and hover state, screenshot labels, initial avatar, and other pink accents. Choose a color with sufficient contrast against white backgrounds.
 
@@ -70,3 +78,21 @@ The marquee pauses while a visitor hovers over a row, focuses an interactive ele
 | Second Row Duration | `160` |
 
 After saving, clear any page cache or CDN cache if the front end still shows earlier values.
+
+## Theme styling for the generic shortcode
+
+The component inherits the theme’s font family. A theme can optionally set card accent and text variables on the shortcode’s parent wrapper:
+
+```css
+.cbdi-testimonials {
+  --customer-reviews-accent: #005596;
+  --customer-reviews-text: #202b33;
+  --customer-reviews-muted: #65717a;
+  background: #f4f7f9;
+  color: #202b33;
+  font-family: var(--wp--preset--font-family--body);
+  padding-block: 5rem;
+}
+```
+
+The theme remains responsible for the wrapper class, background, headings, and outer spacing.

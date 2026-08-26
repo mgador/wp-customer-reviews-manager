@@ -2,7 +2,7 @@
 
 Customer Reviews Manager is a reusable WordPress plugin for collecting customer testimonials in the dashboard and displaying selected reviews in an accessible, responsive marquee.
 
-It supports designed review cards, original-review screenshots, customer photos, WebP uploads, optional links to Facebook or another source, and site-specific presentation settings.
+The primary shortcode outputs only the cards marquee. The active theme or page builder owns the surrounding heading, background, spacing, CTA, and typography, allowing the same plugin to fit different brands without carrying Kaia-specific presentation.
 
 ## Quick start
 
@@ -11,7 +11,7 @@ It supports designed review cards, original-review screenshots, customer photos,
 3. Install and activate the ZIP.
 4. Open **Customer Reviews → Add New Review** and publish at least one featured review.
 5. Add `[customer_reviews]` to the page where the reviews should appear.
-6. Open **Customer Reviews → Display Settings** to customize the section.
+6. Open **Customer Reviews → Display Settings** to configure the row count and scroll duration.
 
 Do not install the GitHub-generated source archive. Use the release asset named exactly `customer-reviews-manager.zip`; it contains the stable plugin directory WordPress expects.
 
@@ -22,7 +22,9 @@ Do not install the GitHub-generated source archive. Use the release asset named 
 - Customer photos and full-size original-review screenshots
 - JPEG, PNG, GIF, and WebP media-library uploads
 - Optional public Facebook or original-review link
-- Customizable section copy, accent and background colors, rows, CTA, and scroll duration
+- Theme-inherited typography with no bundled web-font dependency
+- Configurable row count and scroll duration
+- Theme-controlled outer heading, background, spacing, CTA, and brand colors
 - Responsive presentation and reduced-motion support
 - Public GitHub Release updates in the WordPress Plugins screen
 - Backward compatibility with the original Kaia plugin data and shortcode
@@ -48,7 +50,7 @@ Do not install the GitHub-generated source archive. Use the release asset named 
 
 The internal post type remains `kaia_review`, and existing metadata continues using `_kaia_review_*` keys. Those names are intentionally retained so replacing the original Kaia plugin does not make existing reviews or media associations disappear.
 
-The primary shortcode is `[customer_reviews]`. The legacy `[kaia_customer_reviews]` shortcode and `kaia_home_after_story` theme hook remain supported for migrated websites.
+The primary `[customer_reviews]` shortcode renders only the marquee component. The legacy `[kaia_customer_reviews]` shortcode and `kaia_home_after_story` theme hook continue rendering the complete Kaia section for migrated websites.
 
 ## Local development
 

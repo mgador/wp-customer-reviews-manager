@@ -18,9 +18,15 @@ Check all of the following:
 
 Draft, private, unfeatured, and trashed reviews are excluded.
 
-## The heading or color did not change
+## The generic shortcode has no heading or background
 
-Select **Save Changes** under **Customer Reviews → Display Settings**, then clear the website’s page cache, optimization-plugin cache, CDN cache, and browser cache.
+This is intentional. `[customer_reviews]` outputs only the reusable cards marquee. Add the heading, background, spacing, and CTA with the theme, block editor, or page builder.
+
+Use `[kaia_customer_reviews]` only when the complete legacy Kaia section is required.
+
+## A legacy heading or color did not change
+
+Select **Save Changes** under **Customer Reviews → Display Settings**, then clear the website’s page cache, optimization-plugin cache, CDN cache, and browser cache. These presentation settings affect only the legacy full-section renderer.
 
 ## The marquee is too fast or too slow
 

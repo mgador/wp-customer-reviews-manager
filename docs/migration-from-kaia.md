@@ -31,13 +31,13 @@ Never activate both versions simultaneously. They intentionally share compatibil
 
 ## Existing shortcode and theme integration
 
-The old shortcode continues to work:
+The old shortcode continues to render the complete Kaia section:
 
 ```text
 [kaia_customer_reviews]
 ```
 
-It can be replaced gradually with:
+It can be replaced gradually with the cards-only shortcode after the theme or page builder provides the surrounding heading and background:
 
 ```text
 [customer_reviews]

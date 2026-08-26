@@ -6,6 +6,8 @@
 - Added `[customer_reviews]` while retaining `[kaia_customer_reviews]`.
 - Added configurable headings, CTA label, accent color, rows, and marquee speeds.
 - Added configurable start and end colors for gradient or solid section backgrounds.
+- Changed `[customer_reviews]` to a theme-neutral, cards-only marquee that inherits the active theme font.
+- Retained the complete branded section through the legacy shortcode and theme hooks.
 - Added update checks against public GitHub Releases.
 - Generalized the community/project field without changing legacy review data keys.
 - Preserved WebP uploads, original review links, screenshot viewing, two-row layout, larger customer photos, and slower marquee defaults.

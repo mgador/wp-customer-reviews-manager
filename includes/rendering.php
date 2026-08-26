@@ -141,6 +141,7 @@ function kaia_reviews_render_settings_page()
     ?>
     <div class="wrap">
         <h1><?php esc_html_e('Customer Review Display Settings', 'customer-reviews-manager'); ?></h1>
+        <p><?php esc_html_e('The [customer_reviews] shortcode outputs only the marquee and inherits its surrounding theme typography and background. Row and duration settings apply to that shortcode; text, color, and CTA settings remain available for the legacy full-section integration.', 'customer-reviews-manager'); ?></p>
         <form action="options.php" method="post">
             <?php settings_fields('kaia_reviews_settings'); ?>
             <table class="form-table" role="presentation">
@@ -237,14 +238,35 @@ function kaia_reviews_render_homepage_section()
 add_action('kaia_home_after_story', 'kaia_reviews_render_homepage_section');
 add_action('customer_reviews_section', 'kaia_reviews_render_section');
 
+function kaia_reviews_render_marquee()
+{
+    $query = kaia_reviews_get_featured();
+
+    if (! $query->have_posts()) {
+        return;
+    }
+
+    $reviews = $query->posts;
+    include CRM_PATH . 'templates/reviews-marquee.php';
+    wp_reset_postdata();
+}
+add_action('customer_reviews_marquee', 'kaia_reviews_render_marquee');
+
 function kaia_reviews_shortcode()
+{
+    ob_start();
+    kaia_reviews_render_marquee();
+    return ob_get_clean();
+}
+add_shortcode('customer_reviews', 'kaia_reviews_shortcode');
+
+function kaia_reviews_legacy_shortcode()
 {
     ob_start();
     kaia_reviews_render_section();
     return ob_get_clean();
 }
-add_shortcode('customer_reviews', 'kaia_reviews_shortcode');
-add_shortcode('kaia_customer_reviews', 'kaia_reviews_shortcode');
+add_shortcode('kaia_customer_reviews', 'kaia_reviews_legacy_shortcode');
 
 function kaia_reviews_render_rows($reviews, $row_count, $layout)
 {

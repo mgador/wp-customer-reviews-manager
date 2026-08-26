@@ -6,23 +6,27 @@ This plugin retains several `kaia_*` identifiers for database and integration co
 
 ### `[customer_reviews]`
 
-Primary shortcode. Outputs the configured review section when at least one published, featured review exists.
+Primary shortcode. Outputs only the cards marquee and screenshot modal when at least one published, featured review exists. It does not output an outer section, heading, introduction, background, CTA, or font family.
 
 ### `[kaia_customer_reviews]`
 
-Backward-compatible alias with the same output.
+Backward-compatible shortcode that renders the complete legacy Kaia section.
 
 ## Actions
 
-### `customer_reviews_section`
+### `customer_reviews_marquee`
 
-Renders the review section from a theme template:
+Renders the theme-neutral marquee from a theme template:
 
 ```php
-<?php do_action('customer_reviews_section'); ?>
+<?php do_action('customer_reviews_marquee'); ?>
 ```
 
 When using a custom theme action outside the front page, ensure assets are enqueued with the filter below before `wp_head` runs.
+
+### `customer_reviews_section`
+
+Compatibility action that renders the complete legacy section, including its heading, background, and CTA.
 
 ### `kaia_home_after_story`
 
@@ -103,3 +107,9 @@ These option names are also retained for migration compatibility.
 - `assets/js/reviews.js` controls the accessible screenshot modal.
 
 The section sets accent color and duration CSS custom properties inline from sanitized WordPress options.
+
+The generic marquee sets only its animation-duration properties inline. It inherits the surrounding font family and supports these optional theme variables:
+
+- `--customer-reviews-accent`
+- `--customer-reviews-text`
+- `--customer-reviews-muted`

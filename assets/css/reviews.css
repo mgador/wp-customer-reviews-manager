@@ -1,12 +1,16 @@
-.kaia-reviews {
-  --kaia-reviews-pink: #e93a8b;
-  --kaia-reviews-text: #242126;
-  --kaia-reviews-muted: #6c6670;
+.kaia-reviews,
+.kaia-reviews-component {
+  --kaia-reviews-pink: var(--customer-reviews-accent, #e93a8b);
+  --kaia-reviews-text: var(--customer-reviews-text, #242126);
+  --kaia-reviews-muted: var(--customer-reviews-muted, #6c6670);
   --kaia-reviews-gap: 22px;
   position: relative;
   width: 100%;
-  padding: 84px 0 88px;
   overflow: hidden;
+}
+
+.kaia-reviews {
+  padding: 84px 0 88px;
   background: linear-gradient(
     180deg,
     var(--kaia-reviews-background-start, #fff9fc) 0%,
@@ -16,9 +20,17 @@
   font-family: "Poppins", sans-serif;
 }
 
+.kaia-reviews-component {
+  color: inherit;
+  font-family: inherit;
+}
+
 .kaia-reviews *,
 .kaia-reviews *::before,
-.kaia-reviews *::after {
+.kaia-reviews *::after,
+.kaia-reviews-component *,
+.kaia-reviews-component *::before,
+.kaia-reviews-component *::after {
   box-sizing: border-box;
 }
 
@@ -437,8 +449,12 @@ html.kaia-reviews-modal-open {
 }
 
 @media (max-width: 560px) {
-  .kaia-reviews {
+  .kaia-reviews,
+  .kaia-reviews-component {
     --kaia-reviews-gap: 16px;
+  }
+
+  .kaia-reviews {
     padding: 52px 0 58px;
   }
 
