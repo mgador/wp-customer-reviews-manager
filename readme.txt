@@ -4,7 +4,7 @@ Tags: reviews, testimonials, customer reviews, marquee, webp
 Requires at least: 6.4
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,11 +46,23 @@ The plugin checks the latest public release in `mgador/wp-customer-reviews-manag
 
 Open Customer Reviews > Display Settings and change the row durations. Larger duration values scroll more slowly. The recommended defaults are 150 and 160 seconds.
 
+= When do desktop reviews scroll? =
+
+On desktop, a row stays centered when all its cards fit in the available space. A row starts scrolling when its cards overflow.
+
 = Why do I only see the View More Reviews URL setting? =
 
 That settings screen belongs to the older plugin version. Follow the migration guide and confirm that the active plugin is installed from the `customer-reviews-manager` directory.
 
 == Changelog ==
+
+= 1.2.3 =
+
+* Centered desktop review rows that fit and enabled the marquee only for rows that overflow.
+
+= 1.2.2 =
+
+* Removed star ratings from review forms, admin lists, and public review cards.
 
 = 1.2.1 =
 

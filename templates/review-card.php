@@ -9,8 +9,6 @@ $community    = get_post_meta($review_id, '_kaia_review_community_name', true);
 if (! $community && $community_id) {
     $community = get_the_title($community_id);
 }
-$rating       = absint(get_post_meta($review_id, '_kaia_review_rating', true)) ?: 5;
-$rating       = min(5, max(1, $rating));
 $photo_id     = absint(get_post_meta($review_id, '_kaia_review_photo_id', true));
 $screenshot_id = absint(get_post_meta($review_id, '_kaia_review_screenshot_id', true));
 $source_key   = get_post_meta($review_id, '_kaia_review_source', true);
@@ -35,9 +33,6 @@ if ('screenshot' === $display_type) {
 ?>
 <article class="kaia-review-card" <?php echo $interactive ? '' : 'aria-hidden="true"'; ?>>
     <span class="kaia-review-card__quote" aria-hidden="true">“</span>
-    <div class="kaia-review-card__stars" aria-label="<?php echo esc_attr(sprintf(__('%d out of 5 stars', 'customer-reviews-manager'), $rating)); ?>">
-        <span aria-hidden="true"><?php echo esc_html(str_repeat('★', $rating)); ?><span class="kaia-review-card__stars-empty"><?php echo esc_html(str_repeat('★', 5 - $rating)); ?></span></span>
-    </div>
     <?php if ($review_text) : ?>
         <div class="kaia-review-card__text"><?php echo wpautop(esc_html($review_text)); ?></div>
     <?php endif; ?>

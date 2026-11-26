@@ -12,6 +12,8 @@ Open **Customer Reviews → Display Settings** to control marquee behavior. The 
 
 Desktop and mobile values are independent. The responsive layout switches at 900 pixels.
 
+On desktop, each row stays centered while all of its cards fit the available width. Rows start scrolling when their cards overflow, including when the page builder uses a narrow container. The plugin checks the fit again when the layout resizes.
+
 ## Speed settings
 
 **First Row Duration** and **Second Row Duration** represent the seconds required for one complete animation loop.

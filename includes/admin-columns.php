@@ -8,7 +8,6 @@ function kaia_reviews_admin_columns($columns)
         'cb'               => $columns['cb'],
         'title'            => __('Customer', 'customer-reviews-manager'),
         'kaia_community'   => __('Community', 'customer-reviews-manager'),
-        'kaia_rating'      => __('Rating', 'customer-reviews-manager'),
         'kaia_type'        => __('Type', 'customer-reviews-manager'),
         'kaia_source'      => __('Source', 'customer-reviews-manager'),
         'kaia_featured'    => __('Featured', 'customer-reviews-manager'),
@@ -26,9 +25,6 @@ function kaia_reviews_admin_column_content($column, $post_id)
             $community_name = get_the_title($community_id);
         }
         echo $community_name ? esc_html($community_name) : '&mdash;';
-    } elseif ('kaia_rating' === $column) {
-        $rating = absint(get_post_meta($post_id, '_kaia_review_rating', true)) ?: 5;
-        echo '<span class="kaia-review-admin-stars" aria-label="' . esc_attr(sprintf(__('%d out of 5 stars', 'customer-reviews-manager'), $rating)) . '">' . esc_html(str_repeat('★', $rating) . str_repeat('☆', 5 - $rating)) . '</span>';
     } elseif ('kaia_type' === $column) {
         $types = kaia_reviews_display_types();
         $value = get_post_meta($post_id, '_kaia_review_display_type', true) ?: 'designed';

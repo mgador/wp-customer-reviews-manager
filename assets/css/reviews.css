@@ -74,17 +74,18 @@
 }
 
 .kaia-reviews__marquee {
+  --kaia-reviews-edge-mask: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   position: relative;
   display: grid;
   gap: 22px;
   width: 100%;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
 .kaia-reviews__marquee--mobile {
   display: none;
+  -webkit-mask-image: var(--kaia-reviews-edge-mask);
+  mask-image: var(--kaia-reviews-edge-mask);
 }
 
 .kaia-reviews__row {
@@ -115,6 +116,35 @@
   flex: 0 0 auto;
   gap: var(--kaia-reviews-gap);
   padding-right: var(--kaia-reviews-gap);
+}
+
+.kaia-reviews__marquee--desktop .kaia-reviews__group {
+  padding-right: 0;
+}
+
+.kaia-reviews__marquee--desktop .kaia-reviews__row:not(.kaia-reviews__row--animated) {
+  overflow-x: auto;
+}
+
+.kaia-reviews__marquee--desktop .kaia-reviews__row:not(.kaia-reviews__row--animated) .kaia-reviews__track {
+  margin-inline: auto;
+  animation: none;
+  will-change: auto;
+}
+
+.kaia-reviews__marquee--desktop .kaia-reviews__row:not(.kaia-reviews__row--animated) .kaia-reviews__group[aria-hidden="true"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kaia-reviews__row--animated {
+    -webkit-mask-image: var(--kaia-reviews-edge-mask);
+    mask-image: var(--kaia-reviews-edge-mask);
+  }
+
+  .kaia-reviews__row--animated .kaia-reviews__group {
+    margin-inline-end: var(--kaia-reviews-gap);
+  }
 }
 
 @keyframes kaia-reviews-left {
@@ -156,20 +186,6 @@
   font-family: Georgia, serif;
   font-size: 78px;
   line-height: 1;
-}
-
-.kaia-review-card__stars {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 17px;
-  color: #e4a11b;
-  font-size: 17px;
-  letter-spacing: 0.11em;
-  line-height: 1;
-}
-
-.kaia-review-card__stars-empty {
-  color: #ddd5da;
 }
 
 .kaia-review-card__text {
@@ -478,9 +494,8 @@ html.kaia-reviews-modal-open {
   }
 
   .kaia-reviews__marquee {
+    --kaia-reviews-edge-mask: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
     gap: 16px;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
   }
 
   .kaia-review-card {

@@ -219,7 +219,11 @@ function kaia_reviews_render_rows($reviews, $row_count, $layout)
     ?>
     <div class="kaia-reviews__marquee kaia-reviews__marquee--<?php echo esc_attr($layout); ?>" data-kaia-reviews-marquee>
         <?php foreach ($rows as $row_index => $row_reviews) : ?>
-            <?php $filled_reviews = kaia_reviews_fill_row($row_reviews); ?>
+            <?php
+            $filled_reviews = 'desktop' === $layout
+                ? kaia_reviews_fill_row($row_reviews, 0)
+                : kaia_reviews_fill_row($row_reviews);
+            ?>
             <div class="kaia-reviews__row kaia-reviews__row--<?php echo esc_attr($row_index + 1); ?>" data-kaia-reviews-row>
                 <div class="kaia-reviews__track">
                     <?php for ($group = 0; $group < 2; $group++) : ?>

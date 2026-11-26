@@ -9,7 +9,6 @@ Customer reviews are managed under **WordPress Dashboard → Customer Reviews**.
 | Customer name | Yes | The WordPress title field and the name shown on the card. A review without a name stays in draft. |
 | Review Text | Recommended | The testimonial text shown on a designed card. Plain text and line breaks are supported. |
 | Community / Project | No | A free-text location, branch, community, product, service, or project label. |
-| Rating | No | A rating from one to five stars. The default is five. |
 | Review Source | No | Facebook, Messenger, email, website, SMS, or another source. |
 | Original Review URL | No | A public `http` or `https` link to the original review. Facebook links display as **View on Facebook**. |
 | Review Date | No | The date associated with the customer’s original review. |
@@ -23,7 +22,7 @@ Customer reviews are managed under **WordPress Dashboard → Customer Reviews**.
 
 ### Designed Review Card
 
-Shows the rating, review text, customer photo or initial, customer name, project label, source, date, and optional original-review link.
+Shows the review text, customer photo or initial, customer name, project label, source, date, and optional original-review link.
 
 ### Original Screenshot
 
@@ -51,7 +50,7 @@ For customer photos, use a square image when possible. The front end crops the i
 Before publishing a review, confirm that:
 
 - The customer name is present.
-- The text and rating match the source material.
+- The review text matches the source material.
 - Private information has been removed from screenshots.
 - The original-review URL is public and correct.
 - Permission to publish has been obtained.

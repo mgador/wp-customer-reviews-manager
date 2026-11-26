@@ -1,7 +1,28 @@
 (function () {
   "use strict";
 
+  function initDesktopRow(row) {
+    var originalGroup = row.querySelector(".kaia-reviews__group");
+
+    function updateAnimation() {
+      var needsMarquee = originalGroup.getBoundingClientRect().width > row.getBoundingClientRect().width;
+      row.classList.toggle("kaia-reviews__row--animated", needsMarquee);
+    }
+
+    updateAnimation();
+
+    if (typeof ResizeObserver === "function") {
+      var observer = new ResizeObserver(updateAnimation);
+      observer.observe(row);
+      observer.observe(originalGroup);
+    } else {
+      window.addEventListener("resize", updateAnimation);
+    }
+  }
+
   function initReviews(section) {
+    section.querySelectorAll(".kaia-reviews__marquee--desktop [data-kaia-reviews-row]").forEach(initDesktopRow);
+
     var modal = section.querySelector("[data-kaia-reviews-modal]");
     var modalImage = section.querySelector("[data-kaia-reviews-modal-image]");
     var closeButton = section.querySelector("[data-kaia-reviews-close]");

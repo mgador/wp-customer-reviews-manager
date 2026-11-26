@@ -68,7 +68,6 @@ The custom post type is `kaia_review`. Its title stores the customer name.
 | `_kaia_review_text` | Review text |
 | `_kaia_review_community_id` | Legacy related community post ID |
 | `_kaia_review_community_name` | Portable community or project label |
-| `_kaia_review_rating` | Integer from one to five |
 | `_kaia_review_photo_id` | Customer photo attachment ID |
 | `_kaia_review_screenshot_id` | Original screenshot attachment ID |
 | `_kaia_review_source` | Source key |

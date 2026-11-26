@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.3
+
+- Centered desktop review rows that fit and enabled the marquee only for rows that overflow.
+
+## 1.2.2
+
+- Removed star ratings from review forms, admin lists, and public review cards.
+
 ## 1.2.1
 
 - Simplified Display Settings to marquee rows and animation durations only.

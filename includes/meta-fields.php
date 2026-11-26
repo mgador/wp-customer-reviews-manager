@@ -55,7 +55,6 @@ function kaia_reviews_register_meta()
         '_kaia_review_text'          => 'string',
         '_kaia_review_community_id'  => 'integer',
         '_kaia_review_community_name'=> 'string',
-        '_kaia_review_rating'        => 'integer',
         '_kaia_review_photo_id'      => 'integer',
         '_kaia_review_screenshot_id' => 'integer',
         '_kaia_review_source'        => 'string',
@@ -111,7 +110,6 @@ function kaia_reviews_render_meta_box($post)
     if (! $community_name && $community_id) {
         $community_name = get_the_title($community_id);
     }
-    $rating        = absint(get_post_meta($post->ID, '_kaia_review_rating', true)) ?: 5;
     $photo_id      = absint(get_post_meta($post->ID, '_kaia_review_photo_id', true));
     $screenshot_id = absint(get_post_meta($post->ID, '_kaia_review_screenshot_id', true));
     $source        = get_post_meta($post->ID, '_kaia_review_source', true);
@@ -133,15 +131,6 @@ function kaia_reviews_render_meta_box($post)
         <div class="kaia-review-field">
             <label for="kaia-review-community"><?php esc_html_e('Community / Project', 'customer-reviews-manager'); ?></label>
             <input id="kaia-review-community" type="text" name="kaia_review_community_name" value="<?php echo esc_attr($community_name); ?>" placeholder="<?php esc_attr_e('Community, branch, product, or project', 'customer-reviews-manager'); ?>">
-        </div>
-
-        <div class="kaia-review-field">
-            <label for="kaia-review-rating"><?php esc_html_e('Rating', 'customer-reviews-manager'); ?></label>
-            <select id="kaia-review-rating" name="kaia_review_rating">
-                <?php for ($star = 5; $star >= 1; $star--) : ?>
-                    <option value="<?php echo esc_attr($star); ?>" <?php selected($rating, $star); ?>><?php echo esc_html(sprintf(_n('%d star', '%d stars', $star, 'customer-reviews-manager'), $star)); ?></option>
-                <?php endfor; ?>
-            </select>
         </div>
 
         <div class="kaia-review-field">
@@ -225,9 +214,6 @@ function kaia_reviews_save_meta($post_id)
         ? sanitize_text_field(wp_unslash($_POST['kaia_review_community_name']))
         : '';
     update_post_meta($post_id, '_kaia_review_community_name', $community_name);
-
-    $rating = isset($_POST['kaia_review_rating']) ? absint($_POST['kaia_review_rating']) : 5;
-    update_post_meta($post_id, '_kaia_review_rating', in_array($rating, range(1, 5), true) ? $rating : 5);
 
     $sources = kaia_reviews_sources();
     $source = isset($_POST['kaia_review_source']) ? sanitize_key(wp_unslash($_POST['kaia_review_source'])) : '';
